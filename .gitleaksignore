@@ -1,0 +1,6 @@
+# Hallazgos del historial de 2022 (ya no están en el código: hoy las claves salen de variables de entorno).
+# Site key de reCAPTCHA: es pública por diseño, va en el HTML.
+48e7acdda71cac1c8291acc97a1592dac0d9a449:src/components/Contact/contacCredentials.js:generic-api-key:2
+925c67dbe3d4f471d1c0f46db3c4dba053117939:src/pages/Contact.js:generic-api-key:198
+# Clave de Google Maps de 2022, distinta de la actual. Google la da por vencida (verificado el 9/12/2026); el historial no se reescribe.
+d8e9693023652e4c4066244314677a98e3837639:src/components/Investments/credentials.js:gcp-api-key:2
