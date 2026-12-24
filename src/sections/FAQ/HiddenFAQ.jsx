@@ -1,45 +1,22 @@
-// Importo React
 import { useState } from "react"
 
-// Componentes
 import FAQCard from "./FAQCard"
-
-// Íconos
-
 import completeFaqList from "../../data/faqList"
 
 export default function HiddenFAQ() {
 
-    // Controladores de cruces para mostrar info (+)
-    const [homeFaqHidden,setHomeFaqHidden]= useState(true)
-    const faqList = completeFaqList.hidden
+    const [expanded,setExpanded]= useState(false)
 
-
-return (
-
-    <div className="hiddenFaqs">
-        <ul className={homeFaqHidden?"faqList faqList--collapsed":"faqList"}>
-            {faqList.map((item,key) =>{
-                return (
-                    <FAQCard item={item} faqList={faqList} key={key}/>
-                )
-            })}
-        </ul>
-
-        <div className="degradedLink" id="faqLink"
-            onClick={() => setHomeFaqHidden(!homeFaqHidden)}>
-                <div className={homeFaqHidden?"degradedLink_TextContainer degradedLink_TextContainer--white":"degradedLink_TextContainer--hidden"}>
-                    <p className="degradedLink_Text">
-                        Ver más
-                    </p>
-                </div>
-                <div className={homeFaqHidden?"degradedLink_TextContainer--hidden":"degradedLink_TextContainer degradedLink_TextContainer--white"}>
-                    <p className="degradedLink_Text">
-                        Ver menos
-                    </p>
-                </div>
-        </div>
-
-    </div>
+    return (
+        <>
+            {expanded && (
+                <ul className="faqList">
+                    {completeFaqList.hidden.map((item) => <FAQCard item={item} key={item.id}/>)}
+                </ul>
+            )}
+            <button type="button" className="enlace" id="faqLink" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+                {expanded ? "Ver menos preguntas" : "Ver más preguntas"}
+            </button>
+        </>
     )
 }

@@ -1,6 +1,3 @@
-// Imágenes
-import homePartnersBg from "../../assets/img/background/homePartnersBg.svg"
-
 // Logos Partners
 import ambitoLogo from "../../assets/img/logos/ambitoLogo.png"
 import economistaLogo from "../../assets/img/logos/economistaLogo.jpg"
@@ -17,51 +14,45 @@ export default function HomePress() {
         {
             link: "https://www.ambito.com/economia/boom-hidrocarburos-desarrollaran-una-nueva-ciudad-el-corazon-vaca-muerta-n5818232?utm_campaign=newsletter_10_-_11dic&utm_medium=email&utm_source=RD+Station",
             img: ambitoLogo,
-            alt: "ambitoLogo"
+            name: "Ámbito"
         },
         {
             link: "https://x.com/ElEconomista_/status/1734975086921122069",
             img: economistaLogo,
-            alt: "economistaLogo"
+            name: "El Economista"
         },
         {
             link:"https://www.youtube.com/watch?v=a4ovUlWAT1c&list=PLYNs9h3-e4UPCZebn3P8c2Al9GSRjfOjj",
             img: realEstateLogo,
-            alt: "realEstateLogo"
+            name: "Real Estate, en YouTube"
         },
         {
             link: "https://www.infobae.com/economia/2022/10/17/tokenizar-casas-y-departamentos-en-que-consiste-la-nueva-tendencia-cripto-y-como-invertir-desde-usd-100/",
             img: infobaeLogo,
-            alt: "infobaeLogo"
+            name: "Infobae"
         },
         {
             link: "https://www.lanacion.com.ar/propiedades/tokens-inmobiliarios-quien-es-el-joven-que-esta-digitalizando-el-mercado-de-propiedades-local-nid04082021/",
             img: laNacionLogo,
-            alt: "laNacionLogo"
+            name: "La Nación"
         },
         {
             link: "https://www.youtube.com/watch?v=4ilGDg0r3aI",
             img: neuraLogo,
-            alt: "neuraLogo"
+            name: "Neura, en YouTube"
         },
         {
             link: 'https://www.forbesargentina.com/negocios/como-estrategia-comercial-startups-argentinas-quieren-conquistar-estados-unidos-n57983',
             img: forbesLogo,
-            alt: 'forbesLogo'
+            name: "Forbes Argentina"
         }
     ]
     return (
-
-        <section id="homePartners" className="homePress">
-                <img alt="homePartnersBackground" title="homePartnersBackground" className="sectionBackground--desktop" src={homePartnersBg} loading="lazy"/>
-
-                <h3 className='section_subTitle'>Medios y eventos</h3>
-
-                <div id='homePartnersContainer'>
-                    <ul>
-                        { partnersList.map( (partner, key) => <PartnerCard partner={partner} key={key}/> ) }
-                    </ul>
-                </div>
-            </section>
+        <section className="logos ancho">
+            <h2>En los medios</h2>
+            <ul>
+                {partnersList.map((partner) => <PartnerCard partner={partner} key={partner.name}/>)}
+            </ul>
+        </section>
     )
 }

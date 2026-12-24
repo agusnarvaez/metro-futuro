@@ -1,6 +1,3 @@
-// Imágenes
-import homePartnersBg from "../../assets/img/background/homePartnersBg.svg"
-
 // Logos Partners
 import metroXLogo from "../../assets/img/logos/metroXLogo.png"
 import stayRealTVLogo from "../../assets/img/logos/stayRealTVLogo.png"
@@ -17,58 +14,50 @@ import PartnerCard from './PartnerCard'
 export default function HomePartners() {
     const partnersList = [
         {
-            link: "https://metrox.com.ar/",
             img: metroXLogo,
-            alt: "metroXLogo"
+            name: "MetroX"
         },
         {
-            link: "https://stayreal.tv/main/",
             img: stayRealTVLogo,
-            alt: "stayRealTVLogo"
+            name: "StayReal TV"
         },
         {
             link:"https://polygon.technology/",
             img: polygonLogo,
-            alt: "polygonLogo"
+            name: "Polygon"
         },
         {
             link: "https://www.beccarvarela.com/",
             img: beccarLogo,
-            alt: "beccarLogo"
+            name: "Beccar Varela"
         },
         {
             link: "https://camarafintech.org/",
             img: cafLogo,
-            alt: "cafLogo"
+            name: "Cámara Argentina Fintech"
         },
         {
             link: "https://www.cdsyasociados.com.ar/index.htm",
             img: cdsLogo,
-            alt: "cdsLogo"
+            name: "CDS y Asociados"
         },
         {
             link: "https://cicloglobalre.com/",
             img: cicloLogo,
-            alt: "cicloLogo"
+            name: "Ciclo Global RE"
         },
         {
             link: "https://jjgroup.com.ar/",
             img: jjgroupLogo,
-            alt: "jjgroupLogo"
+            name: "J&J Group"
         }
     ]
     return (
-
-        <section id="homePartners">
-                <img alt="homePartnersBackground" title="homePartnersBackground" className="sectionBackground--desktop" src={homePartnersBg} loading="lazy"/>
-
-                <h3 className='section_subTitle'>Nuestros partners</h3>
-
-                <div id='homePartnersContainer'>
-                    <ul>
-                        { partnersList.map( (partner, key) => <PartnerCard partner={partner} key={key}/> ) }
-                    </ul>
-                </div>
-            </section>
+        <section className="logos ancho">
+            <h2>Partners</h2>
+            <ul>
+                {partnersList.map((partner) => <PartnerCard partner={partner} key={partner.name}/>)}
+            </ul>
+        </section>
     )
 }

@@ -1,22 +1,15 @@
-import React from "react"
-
 import PrincipalFAQ from "../FAQ/PrincipalFAQ"
-
 import HiddenFAQ from "../FAQ/HiddenFAQ"
 
-export default function HomeFaq() {
-
-return (
-
-    <section className="sectionInfo" id="homeFaq">
-
-        {/**Título**/}
-        <h2>Preguntas frecuentes</h2>
-
-        <PrincipalFAQ/>
-
-        <HiddenFAQ/>
-
-    </section>
+//* En /ayuda es el título de la página; en la portada, el de una sección
+export default function HomeFaq({titulo:Titulo="h2"}) {
+    return (
+        <section className="preguntas ancho">
+            <Titulo>Preguntas frecuentes</Titulo>
+            <div>
+                <PrincipalFAQ/>
+                <HiddenFAQ/>
+            </div>
+        </section>
     )
 }

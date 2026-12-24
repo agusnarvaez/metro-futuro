@@ -14,7 +14,6 @@ export default function HelmetData({metaData}) {
                 <meta name="keywords" content={metaData.keywords} />
                 <meta name="description" content={metaData.description} />
                 <meta property="og:description" content={metaData.description} />
-                <link rel="canonical" href={metaData.canonical} />
             </Helmet>
         </HelmetProvider>
     )

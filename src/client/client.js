@@ -15,6 +15,7 @@ export const reqApi = async(list,setList)=>{
 
         }catch(err){
             console.error("Error en la petición reqApi",err)
+            window.dispatchEvent(new Event("contentError"))
         }
     }
 }

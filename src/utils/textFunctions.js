@@ -20,4 +20,9 @@ const RICHTEXT_OPTIONS = {
 	}
 }
 
-export {RICHTEXT_OPTIONS}
+//* Hay inmuebles sin calle cargada: junta sólo las partes que existen
+const formatAddress = ({street,city,country}) => [street,city,country].map(part=>part?.trim()).filter(Boolean).join(", ")
+
+const formatDate = (iso) => new Date(iso.slice(0,10)).toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})
+
+export {RICHTEXT_OPTIONS,formatAddress,formatDate}

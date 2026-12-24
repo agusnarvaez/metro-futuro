@@ -1,316 +1,90 @@
-/*! #########################################*/
-/*! ############ MOBILE & TABLETS ###########*/
-/*! #########################################*/
-
 .header{
-    width: 100vw;
-    height: 10vh;
-    background-color: #FBFDFF;
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 100;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 100;
-    font-family: Arial, Helvetica, sans-serif;
-}
-.headerShadow{
-    width: 100%;
-    height: 10vh;
-    position: fixed;
-    top: 0;
-    z-index: 0;
-    box-shadow: 0px 100px 80px rgba(0, 0, 0, 0.03), 0px 64.8148px 46.8519px rgba(0, 0, 0, 0.0227778), 0px 38.5185px 25.4815px rgba(0, 0, 0, 0.0182222), 0px 20px 13px rgba(0, 0, 0, 0.015), 0px 8.14815px 6.51852px rgba(0, 0, 0, 0.0117778), 0px 1.85185px 3.14815px rgba(0, 0, 0, 0.00722222);
+    height: var(--cabecera);
+    padding-inline: max(20px, (100% - 1160px) / 2);
+    border-bottom: 1px solid var(--line);
+    background-color: var(--page);
 }
 .headerIcons{
-    width: 100%;
-    height: 100%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #FBFDFF;
-    z-index: 20;
-    padding: 1vh 6vw 1vh 3vw;
+    width: 100%;
 }
-.burgerMenuIcon{
-    width: auto;
-    display: block;
-    transition: display 1s ease;
-}
-.burgerMenuIconHidden{
-    display: none;
-    transition: display 1s ease;
+.headerIcons a{
+    display: flex;
+    align-items: center;
+    min-height: 44px;
 }
 .metroFuturoLogo{
-    width: auto;
-    height: 90%;
-    align-items: center;
-    z-index: 20;
+    width: 170px;
 }
-
-.header .navigation{
-    width: 100%;
-    height: 90vh;
-    position: absolute;
-    top: 10vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: center;
-    padding: 5% 0 0 0;
-    z-index: 10;
-    gap: 20px;
-    background-color: #FBFDFF;
-    transition: top 0.5s ease-in-out;
-    margin-block: 0;
-}
-.degradedSeparator--header{
-    width: 75% !important;
-    height: 2px !important;
-    opacity: 40%;
-}
-.header .hiddenMenu{
-    top: -800%;
-}
-.header .hiddenMenu li,
-.header .navigation li {
-    list-style: none;
+.burgerMenuButton{
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 0% 0;
-    z-index: 5;
-}
-li.academy-accordion{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    width: 75%;
+    width: 44px;
+    height: 44px;
+    margin-right: -8px;
+    padding: 0;
+    border: none;
+    background: none;
     cursor: pointer;
-    gap: 30px;
 }
-
-.academy-accordion span,
+.navigation{
+    position: absolute;
+    inset: var(--cabecera) 0 auto 0;
+    height: calc(100dvh - var(--cabecera));
+    padding: 16px 20px;
+    background-color: var(--page);
+    overflow-y: auto;
+}
+/* visibility: con el menú cerrado sus enlaces no reciben el foco del teclado */
+.hiddenMenu{
+    visibility: hidden;
+    opacity: 0;
+}
 .navLink{
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 20px;
     text-decoration: none;
-    font-size: 2rem;
-    color: var(--grey);
-    z-index: 5;
-    font-weight: 500;
-    transition: all 0.3s ease-in-out;
 }
-.academy-accordion span:hover,
-.navLink:hover{
+.navLink:hover,
+.navLink.active{
     color: var(--blue-mf);
 }
-.academy-accordion span{
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-    position: relative;
-}
-.academy-accordion span p{
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.academy-accordion span img{
-    position: absolute;
-    opacity: 0.4;
-    right: 0;
 
-}
-.academy-accordion .accordion-container{
-    transition: all 0.3s ease-in-out;
-    width: 100%;
-    max-height: 0;
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-.academy-accordion ul{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    padding: 0;
-    gap: 20px;
-}
-li.academy-accordion.show .accordion-container{
-    max-height: 1000px;
-
-}
-.active{
-    -webkit-text-fill-color: transparent;
-    background: linear-gradient(to right, #004DFF 0%, #FF00CC 100%);
-    -webkit-background-clip: text;
-    -webkit-border-image: fill;
-}
-.login-button-li{
-    width: 75%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: var(--blue-mf);
-    color: var(--white);
-    border-radius: 50rem;
-    height: 10%;
-    max-height: 40px;
-    font-family: 'Lexend';
-}
-.login-button-li a{
-    color: var(--white);
-    text-decoration: none;
-    font-weight: 600;
-}
-#login-button{
-    /* min-width: 250px; */
-    width: 100%;
-}
-
-/*! ########################################*/
-/*! ##### TABLETS & LARGER SMARTPHONES #####*/
-/*! ########################################*/
-@media (min-width: 481px) {
-
-    .header .hiddenMenu{
-        top: -1000%;
-    }
-    .login-button-li{
-        width: 50%;
-    }
-
-}
-
-/*! ########################################*/
-/*! ################ LAPTOPS ###############*/
-/*! ########################################*/
-@media (min-width: 769px) {
-
-    .header{
-        padding: 1vh 15vw 1vh 15vw;
-        height: 8vh;
-        max-height: 84px;
-    }
-    .degradedSeparator--header{
-        display: none;
-    }
-    .headerShadow{
-        display: none;
-    }
-    .metroFuturoLogo{
-        width: 200px;
-        height: 50px;
-    }
-
-    .burgerMenuIcon{
-        display: none;
-    }
-    .header .hiddenMenu,
-    .header .navigation{
-        width: 70%;
-        flex-direction: row;
-        position: relative;
-        justify-content: flex-end;
-        top: 0;
-        padding: 0;
-        margin: 0;
-        transition: none;
-        height: 100%;
-    }
-    .header ul.navigation li.academy-accordion {
-        width: 15%;
-    }
-    .academy-accordion span{
-        width: fit-content;
-    }
-    .academy-accordion span img{
-        right: -25px;
-    }
-    .academy-accordion span,
-    .navLink{
-        font-size: 14px;
-    }
-
+@media (min-width: 769px){
     .headerIcons{
-        width: fit-content;
-        justify-content: flex-start;
+        width: auto;
+    }
+    .burgerMenuButton{
+        display: none;
+    }
+    .navigation{
+        position: static;
+        height: auto;
         padding: 0;
+        overflow: visible;
+        visibility: visible;
+        opacity: 1;
     }
-    .login-button-li{
-        min-width: 150px;
-        padding: 0 5%;
-        width: 17%;
-        height: 70%;
-        max-height: 36px;
-        transition: all 0.3s ease-in-out;
-    }
-    .login-button-li:hover{
-        background-color: var(--pink);
-    }
-    .header ul.navigation li.academy-accordion{
-        /* width: 20%; */
-        height: 100%;
-        position: relative;
-        background-color: #FBFDFF;
-        z-index: 0;
-        padding: 0;
-    }
-    .header ul.navigation.hiddenMenu li.academy-accordion span{
-        height: 100%;
-        background-color: #FBFDFF;
-        z-index: 100;
-    }
-    .header ul.navigation.hiddenMenu li.academy-accordion span .videoArrow{
-        width: 25px;
-        color: var(--grey);
-        /* Agregar opacidad, porque no puedo modificar ícono */
-        opacity: 0.4;
-    }
-    li.academy-accordion .accordion-container{
-        position: absolute;
-        width: 150%;
-        background-color: #FBFDFF;
-        top: 100%;
-        border-bottom-left-radius: 10px;
-        border-bottom-right-radius: 10px;
-    }
-    li.academy-accordion ul{
-        padding: 10% 0;
-    }
-    li.academy-accordion ul .degradedSeparator--header{
+    .navigation ul{
         display: flex;
+        gap: 32px;
     }
-}
-
-/*! ########################################*/
-/*! ############ LARGER DESKTOPS ###########*/
-/*! ########################################*/
-@media (min-width: 1280px) {
-    .header{
-        height: 15vh;
-    }
-   /*  .metroFuturoLogo{
-        width: 20vw;
-    }
- */
-    .header .navigation{
-        width: 60%;
-    }
-    /* .header ul.navigation li.academy-accordion{
-        width: 17%;
-    } */
-    .academy-accordion span,
     .navLink{
-        font-size: 14px;
+        min-height: 44px;
+        border-bottom: none;
+        font-size: 15px;
     }
-
-
 }

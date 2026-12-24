@@ -6,7 +6,7 @@ import HelmetData from "../components/HelmetData"
 export default function Terms({metaData}) {
     return (
 
-        <main className='termsPage'>
+        <main className="ancho texto">
             <HelmetData metaData={metaData} />
             <h1>Términos y condiciones</h1>
             <p>
@@ -24,7 +24,6 @@ export default function Terms({metaData}) {
             <p>
                 Metro Futuro no es un proveedor de carteras, agente de bolsa, bróker, entidad financiera o acreedor. Metro Futuro proporciona un servicio web que ayuda a los Usuarios a invertir en inmuebles tokenizados. Los tokens adquiridos en la Plataforma no son retornables.
             </p>
-            <br></br>
             <h2>TÉRMINOS GENERALES PARA EL USO DE LA PLATAFORMA</h2>
 
             <ol>
@@ -97,7 +96,6 @@ export default function Terms({metaData}) {
             </ol>
 
 
-            <br></br>
             <h2>ACERCA DE LOS SERVICIOS</h2>
 
             <ol>

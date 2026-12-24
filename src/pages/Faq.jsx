@@ -1,16 +1,11 @@
-//* Importo Hooks y ReactGA (Google Anlytics)
-
-// COMPONENTS
 import HomeFaq from "../sections/Home/HomeFaq"
 import HelmetData from "../components/HelmetData"
 
 export default function Faq({metaData}) {
-
     return (
-
-        <main className='faqPage'>
+        <main>
             <HelmetData metaData={metaData} />
-            <HomeFaq/>
+            <HomeFaq titulo="h1" />
         </main>
     )
 }
