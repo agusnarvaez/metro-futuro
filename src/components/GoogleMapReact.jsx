@@ -15,31 +15,16 @@ function Map({coordinates}) {
       }
   const { isLoaded } = useJsApiLoader({
     id: 'google-map-script',
-    googleMapsApiKey: credentials.mapsKey
+    googleMapsApiKey: credentials.mapsKey,
+    language: 'es'
   })
 
-  const [map, setMap] = React.useState(null)
-
-  const onLoad = React.useCallback(function callback(map) {
-    // This is just an example of getting and using the map instance!!! don't just blindly copy!
-    const bounds = new window.google.maps.LatLngBounds(center);
-    map.fitBounds(bounds);
-
-    setMap(map)
-  }, [])
-
-  const onUnmount = React.useCallback(function callback(map) {
-    setMap(null)
-  }, [])
-
   return isLoaded ? (
-    <div className="MapComponent" style={{width: "100%", height: "60vh"}}>
+    <div className="MapComponent" style={{width: "100%", height: "100%"}}>
       <GoogleMap
         mapContainerStyle={containerStyle}
         center={center}
-        onLoad={onLoad}
-        onUnmount={onUnmount}
-        zoom={10}
+        zoom={15}
       >
         { /* Child components, such as markers, info windows, etc. */ }
         <Marker

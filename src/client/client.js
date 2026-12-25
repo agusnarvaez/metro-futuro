@@ -4,7 +4,9 @@ import {emptyList,filterItems} from '../utils/listFunctions'
 
 export const articles = createClient({
     space: credentials.contentful.space,
-    accessToken: credentials.contentful.accessToken
+    accessToken: credentials.contentful.accessToken,
+    // Por defecto reintenta 5 veces: sin conexión, el aviso con "Reintentar" tardaba 20 segundos
+    retryLimit: 1
 })
 
 export const reqApi = async(list,setList)=>{
@@ -15,6 +17,7 @@ export const reqApi = async(list,setList)=>{
 
         }catch(err){
             console.error("Error en la petición reqApi",err)
+            window.dispatchEvent(new Event("contentError"))
         }
     }
 }

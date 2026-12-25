@@ -1,31 +1,35 @@
-//* ### SECCIÓN APRENDE ###
-//* Importo Hooks y ReactGA (Google Anlytics)
-import {useEffect} from "react"
+import { useEffect, useState } from "react"
+import { Link } from "react-router-dom"
 
-//* COMPONENTS
-import LearnSlogan from"../sections/Learn/LearnSlogan"
 import HelmetData from "../components/HelmetData"
+import { getFullList } from "../client/client"
+import { imagen } from "../utils/inmuebles"
+import { formatDate } from "../utils/textFunctions"
 
-import { pathSplitted } from "../utils/listFunctions.js"
-
-import {getFullList} from "../client/client.js"
-import BlogCards from "../sections/Blog/BlogCards.jsx"
-
-export default function Blog({metaData,list,setList,learnArticles,setLearnArticles}) {
+export default function Blog({metaData,list,setList,articles,setArticles}) {
 
 	useEffect(()=>{
+		getFullList(list,setList,articles,setArticles)
+	},[list,setList,articles,setArticles])
 
-		getFullList(list,setList,learnArticles,setLearnArticles)
-	  },[list,setList,learnArticles,setLearnArticles])
+	const [visibles,setVisibles] = useState(12)
+	const recientes = [...articles].sort((a,b)=>b.fields.published.localeCompare(a.fields.published))
 
 	return (
-		<main className='blogPage'>
-
+		<main className="ancho">
 			<HelmetData metaData={metaData} />
-
-			<LearnSlogan path={pathSplitted()} />
-
-			<BlogCards list={learnArticles} url={pathSplitted()}  />
+			<h1>Blog</h1>
+			<div className="articulos">
+				{recientes.slice(0,visibles).map(({sys,fields:{title,description,url,cover,published}}) => (
+					<article key={sys.id}>
+						<img src={imagen(cover,640)} alt="" width="640" height="400" loading="lazy" />
+						<time dateTime={published.slice(0,10)}>{formatDate(published)}</time>
+						<h2><Link to={`/blog/${encodeURIComponent(url)}`}>{title}</Link></h2>
+						<p>{description}</p>
+					</article>
+				))}
+			</div>
+			{visibles < recientes.length && <button type="button" className="enlace" onClick={()=>setVisibles(visibles+12)}>Ver más artículos</button>}
 		</main>
 	)
 }

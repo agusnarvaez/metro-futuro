@@ -1,0 +1,3 @@
+# Ninguna dependencia necesita correr scripts de instalación. fsevents sólo se instala en macOS y ya trae el binario.
+allowBuilds:
+  fsevents: false

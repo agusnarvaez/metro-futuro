@@ -1,51 +1,37 @@
+import { Link } from "react-router-dom"
 
-//* Importo Hooks
-import { useEffect,useState } from "react";
-//* API de contentful
-import { setLastItem } from "../../utils/listFunctions"
-import { getFullList } from "../../client/client";
+import Datos from "../../components/Datos"
+import Plano from "../../components/Plano"
+import { formatAddress } from "../../utils/textFunctions"
+import { datosInmueble, formatNumber } from "../../utils/inmuebles"
 
-//* Background
+const EN_PORTADA = ["Valor del token","Rentabilidad con alquiler","Superficie","Habitaciones"]
 
-//* Componentes
-
-import DegradedNavLink from "../../components/DegradedNavLink";
-//* Íconos
-
-export default function HomeOportunity({list,setList,investments,setInvestments}) {
-
-    const [investment,setInvestment]=useState({});
-
-    //Función que pase número con . a ,
-    function formatNumber(num) {
-        return num.toString().replace('.', ',')
-    }
-
-    useEffect(()=>{
-        getFullList(list,setList,investments,setInvestments)
-
-        setLastItem(investments,investment,setInvestment)
-    },[list,setList,investments,setInvestments,investment,setInvestment])
-
+export default function HomeOportunity({inmueble}) {
     return (
-        <section className="sectionInfo" id="homeOportunity">
-            {Object.entries(investment).length!==0? <img src={investment.photos[0].fields.file.url} alt="investmentCover" title="investmentCover" className='sectionCover' loading="lazy"/>:""}
-            {Object.entries(investment).length!==0?
-                <div className='sectionInfo'>
-
-                    <h2 className='section_subTitle'>El futuro de la inversión inmobiliaria{/* Invierte en inmuebles tokenizados en <span className="degradedText">{investment.country}</span> */}</h2>
-
-                    <p className="section_paragraph">Genera ingresos pasivos con rendimientos de mas del {/* {formatNumber(investment.rentProfit)} */}10% anual</p>
-
-                    <DegradedNavLink
-                        id="homeOportunityLink"
-                        text="Quiero invertir"
-                        backgroundColor="white"
-                        route={`/inmuebles`}
-                    />
-
+        <section className="portada ancho">
+            <div className="portada_texto">
+                <h1>Invierte en un piso de Sevilla desde 100 euros</h1>
+                <p>Metro Futuro divide cada inmueble en tokens. Con uno solo ya te corresponde una parte del alquiler de cada mes y de la ganancia cuando se vende.</p>
+                <div className="acciones">
+                    <Link className="boton" to={inmueble ? `/inmuebles/${inmueble.url}` : "/inmuebles"}>Ver el inmueble</Link>
+                    <a className="enlace" href="#pasos">Cómo invertir</a>
                 </div>
-                :""}
+            </div>
+
+            <article className="fichaPlano">
+                <div className="fichaPlano_dibujo">
+                    <Plano token />
+                    <p className="fichaPlano_token">Un token, a escala{inmueble && `: el piso se divide en ${formatNumber(inmueble.tokensQuantity)}`}</p>
+                </div>
+                <div className="fichaPlano_datos">
+                    {inmueble && <>
+                        <h2>{inmueble.title}</h2>
+                        <p>{formatAddress(inmueble)}</p>
+                        <Datos items={datosInmueble(inmueble).filter(({label})=>EN_PORTADA.includes(label))} />
+                    </>}
+                </div>
+            </article>
         </section>
     )
 }

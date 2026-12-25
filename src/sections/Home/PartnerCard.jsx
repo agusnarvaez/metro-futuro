@@ -1,15 +1,4 @@
-export default  function PartnerCard({partner}) {
-    
-    return (
-        <li>
-            <a
-                target="_blank"
-                href={partner.link}
-                rel="noopener noreferrer"
-                title={partner.alt}
-                >
-                <img alt={partner.alt} title={partner.alt} src={partner.img} loading="lazy" />
-            </a>
-        </li>
-    )
+export default function PartnerCard({partner:{link,img,name}}) {
+    const logo = <img alt={name} src={img} loading="lazy" />
+    return <li>{link ? <a target="_blank" href={link} rel="noopener noreferrer">{logo}</a> : logo}</li>
 }

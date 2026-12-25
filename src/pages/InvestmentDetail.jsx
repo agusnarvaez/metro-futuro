@@ -1,60 +1,60 @@
-// Importo React
-//* Importo Hooks y ReactGA (Google Anlytics)
-import {useState, useEffect} from "react"
+import { useState, useEffect } from "react"
+import { Link, useParams, useNavigate } from "react-router-dom"
+import { documentToReactComponents } from "@contentful/rich-text-react-renderer"
 
-//* Importo useParams para obtener los parametros de la url
-import {useParams,useNavigate} from "react-router-dom"
-
-//* API de contentful
-
-//* ### SECCIONES ###
-import InvestmentDetailTitle from "../sections/InvestmentDetail/InvestmentDetailTitle"
-import InvestmentDetailMedia from "../sections/InvestmentDetail/InvestmentDetailMedia"
-import InvestmentDetailInfo from "../sections/InvestmentDetail/InvestmentDetailInfo"
-import InvestmentDetailResume from "../sections/InvestmentDetail/InvestmentDetailResume"
-import InvestmentDetailDownloads from "../sections/InvestmentDetail/InvestmentDetailDownloads"
-import InvestmentDetailValue from "../sections/InvestmentDetail/InvestmentDetailValue"
-// Mapa de google
-import Map from "../components/GoogleMapReact"
-
+import Datos from "../components/Datos"
+import Galeria from "../components/Galeria"
 import HelmetData from "../components/HelmetData"
-import {itemHasEntries, handleListItems} from "../utils/listFunctions"
+import Map from "../components/GoogleMapReact"
+import { datosInmueble } from "../utils/inmuebles"
+import { RICHTEXT_OPTIONS, formatAddress } from "../utils/textFunctions"
+import { itemHasEntries, handleListItems } from "../utils/listFunctions"
+
 export default function InvestmentDetail({list,setList,metaData,investments,setInvestments}) {
-    const params = useParams()
-    const investmentId =params.id
+    const investmentId = useParams().id
+    const navigate = useNavigate()
 
-    let navigate = useNavigate()
-
-    const [investment,setInvestment]=useState({})
+    const [inmueble,setInmueble] = useState({})
     const [newMetaData,setNewMetaData] = useState(metaData)
 
     useEffect(() => {
+        handleListItems(list,setList,investments,setInvestments,investmentId,inmueble,setInmueble,newMetaData,setNewMetaData,navigate)
+    }, [list,setList,investmentId,inmueble,investments,setInvestments,newMetaData,navigate])
 
-        handleListItems(list,setList,investments,setInvestments,investmentId,investment,setInvestment,newMetaData,setNewMetaData,navigate)
+    if (!itemHasEntries(inmueble)) return (
+        <main className="ancho"><HelmetData metaData={newMetaData}/><p className="loading">Cargando...</p></main>
+    )
 
-    }, [list,setList,investmentId,investment,setInvestment,investments,setInvestments,newMetaData,setNewMetaData,navigate])
+    const [destacado,...datos] = datosInmueble(inmueble)
 
     return (
-        <main className="investmentDetailPage">
-
+        <main className="ancho">
             <HelmetData metaData={newMetaData}/>
 
-            <InvestmentDetailTitle investment={investment}/>
+            <div className="fichaInmueble">
+                <header>
+                    <h1>{inmueble.title}</h1>
+                    <p>{formatAddress(inmueble)}</p>
+                </header>
 
-            <InvestmentDetailMedia investment={investment}/>
+                <Galeria inmueble={inmueble} />
 
-            <InvestmentDetailInfo investment={investment}/>
+                <aside className="hoja">
+                    <p className="hoja_destacado">{destacado.label} <strong>{destacado.value}</strong></p>
+                    <Datos items={datos} />
+                    <Link className="boton" to="/contacto">Quiero invertir</Link>
+                    {inmueble.brochure && <a className="enlace" href={inmueble.brochure.fields.file.url} target="_blank" rel="noreferrer">Descargar brochure (PDF)</a>}
+                </aside>
 
-            <InvestmentDetailResume investment={investment}/>
+                <section className="texto">
+                    <h2>El inmueble</h2>
+                    {documentToReactComponents(inmueble.description,RICHTEXT_OPTIONS)}
+                </section>
 
-            <InvestmentDetailDownloads investment={investment}/>
-
-            <InvestmentDetailValue investment={investment}/>
-
-            {/* <DegradedLink  text="¡Quiero invertir!" route={investment.platformLink} backgroundColor="" id={degLinkId} /> */}
-
-            {itemHasEntries(investment)?<Map coordinates={investment.mapCoordinates}/>:""}
-
+                <section className="mapa" aria-label="Ubicación">
+                    <Map coordinates={inmueble.mapCoordinates}/>
+                </section>
+            </div>
         </main>
     )
 }

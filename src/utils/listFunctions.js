@@ -9,8 +9,6 @@ const contentType = (condition)=>{
     switch(condition){
         case "inmuebles": return "property"
         case "blog": return "blog"
-        case "aprende": return "courses"
-        case "": return "courses"
         default: return "property"
     }
 }
@@ -22,22 +20,6 @@ const newFilteredList =(list)=> list.filter(article=>compareType(article))
 const filterItems = (list,setNewList)=>{
     if(listHasItems(list)){
         setNewList(newFilteredList(list))
-    }
-}
-const lastItem = (list)=> list[list.length-1].fields
-const existsFirstItem = (list)=> list[0]!==undefined
-
-const compareItems=(itemA,itemB)=> itemA!==itemB
-
-const setLastItem = (list,item,setItem)=>{
-    if(listHasItems(list)){
-        if(existsFirstItem(list)){
-            if(compareItems(item,lastItem(list))){
-                setItem(lastItem(list))
-            }
-        }else{
-            throw new Error("Error en la petición")
-        }
     }
 }
 const findItem = (list,param)=> list.find((item)=>item.fields.url===param)
@@ -69,4 +51,4 @@ const handleListItems = (list,setList,newList,setNewList,itemID,item,setItem,met
     }
 }
 
-export {handleListItems,itemHasEntries,filterItems,pathSplitted,emptyList,existsItem,listHasItems,setLastItem,findItem,selectItem}
+export {handleListItems,itemHasEntries,filterItems,pathSplitted,emptyList,existsItem,listHasItems,findItem,selectItem}

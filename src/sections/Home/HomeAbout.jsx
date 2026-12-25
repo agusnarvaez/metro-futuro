@@ -1,43 +1,18 @@
-import React from 'react'
-import { NavLink } from 'react-router-dom'
-// Background
-import livingRoom from '../../assets/img/livingRoom.jpg'
+import { Link } from 'react-router-dom'
+import { imagen } from '../../utils/inmuebles'
 
-import homeAboutCoverMobile from '../../assets/img/background/homeAboutCoverMobile.svg'
-
-export default function HomeAbout() {
+export default function HomeAbout({inmueble}) {
     return (
-
-        <section id="homeAbout">
-                <div className="sectionInfo">
-                    <h2
-                        className='section_subTitle blackText'
-                        id="homeAboutSubtitle">
-                            Inversiones por M<sup>2</sup>
-                    </h2>
-                    <p
-                        className='section_paragraph blackText'
-                        id="homeAboutParagraph">
-                            Somos una startup global que ofrece a los usuarios la <b>oportunidad de invertir</b> en una cartera diversificada de activos financieros digitales, en el <b>mercado inmobiliario de Europa.</b>
-                    </p>
-                    <p
-                        className='section_paragraph blackText'
-                        id="homeAboutParagraph">
-                            Ofrecemos la posibilidad de adaptar la estrategia de inversión a las necesidades personales con la posibilidad de invertir <b>desde 100 euros</b>, con <b>dividendos mensuales y liquidez garantizada.</b>
-                    </p>
-                    <div className="degradedLink" id='homeAboutLink'>
-                        <div className='degradedLink_TextContainer degradedLink_TextContainer--lightGray' id="homeAboutInfoLink">
-                            <NavLink className="degradedLink_Text" title="Sobre nosotros" to='/sobre-nosotros'>
-                                Conócenos
-                            </NavLink>
-                        </div>
-                    </div>
-                </div>
-
-
-                {/* Background */}
-                <img className="sectionBackground--desktop"  src={livingRoom} alt="livingRoom" title='livingRoom' loading="lazy" />
-                <img className="sectionBackground--mobile" src={homeAboutCoverMobile} alt="sectionBackground" title='sectionBackground' loading="lazy"/>
-            </section>
+        <section className="porMetro ancho">
+            <figure>
+                {inmueble && <img src={imagen(inmueble.photos[0],1200)} alt={`Salón y cocina de ${inmueble.title}`} width="1024" height="683" loading="lazy" />}
+            </figure>
+            <div>
+                <h2>Inversiones por m²</h2>
+                <p>Somos una startup global que da acceso a una cartera diversificada de activos financieros digitales en el mercado inmobiliario de Europa.</p>
+                <p>Cada persona adapta la estrategia a lo que necesita: entra desde 100 euros y recibe dividendos mensuales.</p>
+                <Link className="enlace" to="/sobre-nosotros">Quiénes somos</Link>
+            </div>
+        </section>
     )
 }
