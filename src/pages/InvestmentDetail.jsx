@@ -50,11 +50,12 @@ export default function InvestmentDetail({list,setList,metaData,investments,setI
                     <h2>El inmueble</h2>
                     {documentToReactComponents(inmueble.description,RICHTEXT_OPTIONS)}
                 </section>
-
-                <section className="mapa" aria-label="Ubicación">
-                    <Map coordinates={inmueble.mapCoordinates}/>
-                </section>
             </div>
+
+            {/* Fuera de la grilla: adentro, la tarjeta fija (.hoja) bajaría hasta quedar tapada por el mapa. */}
+            <section className="mapa" aria-label="Ubicación">
+                <Map coordinates={inmueble.mapCoordinates}/>
+            </section>
         </main>
     )
 }
